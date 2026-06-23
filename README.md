@@ -306,7 +306,7 @@ All 6 true `hot_take` examples were classified as either `analysis` or `reaction
 
 ---
 
-## Error Analysis
+## ## Error Analysis
 
 ### Wrong Prediction 1: Hot Take Predicted as Analysis
 
@@ -314,10 +314,13 @@ A common error was that true `hot_take` comments were predicted as `analysis`.
 
 This happened because some hot takes include basketball words, player criticism, or team judgment. The model may have treated basketball-specific language as evidence of analysis, even when the comment did not provide real support.
 
-Example pattern:
+Specific wrong prediction:
 
 ```text
-A player or team is strongly criticized, but the comment does not include stats, examples, or detailed reasoning.
+Text: I’m not even a nuggets hater but this was so pathetic of them. No ant, no Donte, no Ayo, refs on their side, season on the line, and they STILL couldn’t get it done.
+True label: hot_take
+Predicted label: analysis
+Confidence: 0.47
 ```
 
 Why the model got confused:
@@ -332,10 +335,13 @@ Some true `reaction` examples were predicted as `analysis`.
 
 This happened when reaction comments were longer or mentioned a team, player, or game context. Even if the main purpose was emotional, the extra context made the comment look more like explanation.
 
-Example pattern:
+Specific wrong prediction:
 
 ```text
-A fan reacts emotionally to a playoff result but includes a few details about the game or team.
+Text: They’re up 3-1 at least if not 4-0 analytically. We can’t keep up with them on the hypotheticals
+True label: reaction
+Predicted label: analysis
+Confidence: 0.41
 ```
 
 Why the model got confused:
@@ -350,15 +356,19 @@ Some true `hot_take` comments were predicted as `reaction`.
 
 This happened when a hot take was short, sarcastic, or emotionally worded. Short unsupported claims can look similar to emotional reactions.
 
-Example pattern:
+Specific wrong prediction:
 
 ```text
-A short comment makes a broad judgment about a player or team, but the tone is emotional or sarcastic.
+Text: Too young to see the line between confidence and arrogance
+True label: hot_take
+Predicted label: reaction
+Confidence: 0.47
 ```
 
 Why the model got confused:
 
 The model had difficulty separating emotional wording from broad unsupported claims. The intended boundary is that `reaction` is tied to an immediate response, while `hot_take` makes a broader judgment or prediction.
+
 
 ---
 
@@ -444,23 +454,6 @@ test.csv
 
 ---
 
-## Demo Video
-
-The demo video should show:
-
-1. 3–5 r/nba comments being classified by the fine-tuned model.
-2. The predicted label and confidence score for each example.
-3. One correct prediction explained using the label definitions.
-4. One incorrect prediction explained using the confusion between labels.
-5. The evaluation summary, including baseline accuracy, fine-tuned accuracy, and confusion matrix.
-
-Demo video link:
-
-```text
-TODO: Add demo video link here
-```
-
----
 
 ## Conclusion
 
